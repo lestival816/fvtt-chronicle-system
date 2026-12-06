@@ -19,6 +19,7 @@ yarn-error.log*
 .vscode/
 # Note : Parfois on garde .vscode/extensions.json pour recommander des plugins
 # mais par défaut, mieux vaut tout ignorer au début.
+*.code-workspace
 
 # --- SYSTÈME ---
 .DS_Store
