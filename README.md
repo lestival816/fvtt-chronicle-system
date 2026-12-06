@@ -42,4 +42,4 @@ Any feedback is welcome.
 
 Inspirations in Chronicle System for Foundry VTT by Kirlian Silvestre (3darkman) and SIFRPG Character Sheet for Roll20 VTT by Alex Ott.
 
-See lICENCE file
+See LICENCE file
