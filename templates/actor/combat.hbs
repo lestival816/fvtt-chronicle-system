@@ -25,7 +25,7 @@ fields{{! Combat & Intrigue Tab }}
 
       <div class='flexrow'>
         <div class='flexcol flex-group-center'>
-          <label class='resource-label' data-tooltip='{{localize 'CS_SYSTEM.Actor.Character.Fields.combat.defense.tooltip'}}'>
+          <label class='resource-label' data-tooltip='{{#if useSifrpArmorPenalty}}{{localize "CS_SYSTEM.Actor.Character.Fields.combat.defense.tooltipSIFRP"}}{{else}}{{localize "CS_SYSTEM.Actor.Character.Fields.combat.defense.tooltip"}}{{/if}}'>
             {{localize 'CS_SYSTEM.Actor.Character.Fields.combat.defense.label'}}
           </label>
           <input type='text' name='system.combatDefense.value' value='{{system.combatDefense.value}}' disabled class='scores-box box-disabled' data-dtype='Number'/>

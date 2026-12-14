@@ -1,6 +1,8 @@
 import { prepareActiveEffectCategories } from '../helpers/effects.mjs';
 // Import Abilities and Specialities structure
 import { CS_SYSTEM } from '../helpers/config.mjs';
+// Import constants for game settings
+import { CS_CONSTANTS } from '../helpers/constants.mjs';
 // Import Logger util
 import LOGGER from '../utils/logger.mjs';
 
@@ -93,6 +95,13 @@ export class CsActorSheet extends api.HandlebarsApplicationMixin(
 
   /** @override */
   async _prepareContext(options) {
+
+    //Check if Armor Penalty is enabled in game settings
+    const settingKey = `${CS_CONSTANTS.Settings.SYSTEM_NAME}.${CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP}`;
+    const useSifrpArmorPenalty = game.settings.settings.has(settingKey)
+      ? game.settings.get(CS_CONSTANTS.Settings.SYSTEM_NAME, CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP)
+      : false;
+
     // Output initialization
     const context = {
       // Validates both permissions and compendium status
@@ -110,6 +119,8 @@ export class CsActorSheet extends api.HandlebarsApplicationMixin(
       // Necessary for formInput and formFields helpers
       fields: this.document.schema.fields,
       systemFields: this.document.system.schema.fields,
+      //Armor Penalty is use in SIFRP core rules
+      useSifrpArmorPenalty,
     };
 
     // Offloading context prep to a helper function

@@ -1,4 +1,5 @@
 import { CS_SYSTEM } from '../helpers/config.mjs';
+// Import constants for game settings
 import { CS_CONSTANTS } from '../helpers/constants.mjs';
 // Import Logger util
 import LOGGER from '../utils/logger.mjs'
