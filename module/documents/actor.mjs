@@ -1,4 +1,5 @@
 import { CS_SYSTEM } from '../helpers/config.mjs';
+import { CS_CONSTANTS } from '../helpers/constants.mjs';
 // Import Logger util
 import LOGGER from '../utils/logger.mjs'
 
@@ -204,12 +205,26 @@ export class CsActor extends Actor {
     // Intrigue Defense = Awareness + Cunning + Status
     system.intrigueDefense.value = system.awareness + system.cunning + system.status + (system.intrigueDefense.bonus ?? 0);
 
-    // Combat Defense = Agility + Athletics + Awareness + Bonus (– Penalty only in SIFRP)
+    // Combat Defense = Agility + Athletics + Awareness + Bonus – Armor Penalty (The Armor Penalty is applied only if enabled in game settings, applied only in SIFRP core rules)
+    const agility = system.agility ?? system.abilities?.agility?.value ?? 0;
+    const athletics = system.athletics ?? system.abilities?.athletics?.value ?? 0;
+    const awareness = system.awareness ?? system.abilities?.awareness?.value ?? 0;
     const defenseBonus = system.combatDefense?.bonus ?? 0;
-    const armorPenalty = system.armor?.penalty ?? 0; 
-    
-    //[IMPROVEMENT] armor penalty applied only in SIFRP system.combatDefense.value = system.agility + system.athletics + system.awareness + defenseBonus - armorPenalty;
-    system.combatDefense.value = system.agility + system.athletics + system.awareness + defenseBonus;
+    const armorPenalty = system.armor?.penalty ?? 0;
+
+    let combatDefense = agility + athletics + awareness + defenseBonus;
+
+    const settingKey = `${CS_CONSTANTS.Settings.SYSTEM_NAME}.${CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP}`;
+    const useSifrpArmorPenalty = game.settings.settings.has(settingKey)
+      ? game.settings.get(CS_CONSTANTS.Settings.SYSTEM_NAME, CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP)
+      : false;
+
+      if (useSifrpArmorPenalty) {
+        combatDefense -= armorPenalty;
+    }
+    system.combatDefense.value = Math.max(0, combatDefense);
+
+    LOGGER.debug("Combat Defense", system.combatDefense, useSifrpArmorPenalty);
 
     // ---  IMPROVEMENT POINTS ---
     // Destiny Points: Available = Base + Gained - Invested - Spent - Burnt

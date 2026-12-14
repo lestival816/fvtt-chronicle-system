@@ -336,6 +336,10 @@
                 "name": "Activer les logs de debug",
                 "hint": "Si activé, des messages détaillés seront affichés dans la console (accessible en pressant F12). Gardez désactivé durant une partie."
             },
+            "ArmorPenaltySIFRP": {
+                "name": "Le malus d'armure est appliqué à la Défense de combat (JDRTDF)",
+                "hint": "Le malus d'armure est appliqué dans le calcul de la Défense de combat, selon les règles du JDRTDF."
+            },            
             "CurrentVersion" : {
                 "name": "Version Actuelle"
             }

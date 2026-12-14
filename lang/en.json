@@ -336,6 +336,10 @@
                 "name": "Enable Debug Logging",
                 "hint": "If enabled, detailed debug messages will be printed to the console (F12). Keep disabled for normal use."
             },
+            "ArmorPenaltySIFRP": {
+                "name": "Armor penalizes Combat Defense (SIFRP)",
+                "hint": "Armor Penalty is included to Combat Defense calculation, as per SIFRP core rules."
+            },
             "CurrentVersion" : {
                 "name": "Current Version"
             }

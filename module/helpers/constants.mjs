@@ -3,10 +3,11 @@ export const CS_CONSTANTS = {}
 CS_CONSTANTS.Settings = {
     SYSTEM_NAME: "fvttchroniclesystem",
     SYSTEM_NAME_LONG: "Chronicle System for Foundry VTT (Unofficial)",
-    CURRENT_VERSION: "0.2.1",
+    CURRENT_VERSION: "0.2.2",
+    FOUNDRY_VERSION: "14",
+    FOUNDRY_IS_V14_OR_HIGHER: "yes",
     DEBUG_LOGS: "debugLogs",
-    FOUNDRY_VERSION: "13",
-    FOUNDRY_IS_V14_OR_HIGHER: false
+    ARMOR_PENALTY_SIFRP: "armorPenalty"
 }
 
 CS_CONSTANTS.Default_Icons = {

@@ -158,7 +158,7 @@ export default class CsActorBase extends foundry.abstract.TypeDataModel {
       // This will be checked in the DiceRoller when the ability key matches
       frustrationPenalty: this.frustration?.value || 0,
 
-      // Armor penalty reduces Agility tests and Combat Defense
+      // Armor penalty reduces Agility tests
       armorPenalty: this.armor?.penalty || 0,
 
       // Defined in Character class

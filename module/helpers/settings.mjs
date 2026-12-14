@@ -18,6 +18,30 @@ const registerSystemSettings = () => {
             LOGGER.info(`${CS_CONSTANTS.Settings.DEBUG_LOGS} changed to ${value}`);
         }
     });
+    game.settings.register(CS_CONSTANTS.Settings.SYSTEM_NAME, CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP, {
+        name: "GAME.SETTINGS.ArmorPenaltySIFRP.name",
+        hint: "GAME.SETTINGS.ArmorPenaltySIFRP.hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: false,
+        onChange: (value) => {
+            LOGGER.info(`${CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP} changed to ${value}`);
+            
+            //Refresh actor sheets
+            const actorsToRefresh = new Set(game.actors);
+            for (const token of canvas.tokens?.placeables ?? []) {
+                if (token.actor) actorsToRefresh.add(token.actor);
+            }
+
+            for (const actor of actorsToRefresh) {
+                actor.reset();
+                if (actor.sheet?.rendered) {
+                    actor.sheet.render();
+                }
+            }   
+        }
+    });
     game.settings.register(CS_CONSTANTS.Settings.SYSTEM_NAME, CS_CONSTANTS.Settings.CURRENT_VERSION, {
         name: "GAME.SETTINGS.CurrentVersion.name",
         scope: "world",
