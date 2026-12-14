@@ -182,11 +182,11 @@
                     },
                     "frustration": {
                         "label": "Frustration",
-                        "tooltip": "-1D on Deception and Persuasion"
+                        "tooltip": "Each Frustration point imposes -1D on Deception and Persuasion tests"
                     },
                     "fatigue": {
                         "label": "Fatigue",
-                        "tooltip": "-1 to all tests"
+                        "tooltip": "Each Fatigue point imposes -1 to all tests"
                     },
                     "qualities": {
                         "header": "QUALITIES",
@@ -337,7 +337,7 @@
                 "hint": "If enabled, detailed debug messages will be printed to the console (F12). Keep disabled for normal use."
             },
             "ArmorPenaltySIFRP": {
-                "name": "Armor penalizes Combat Defense (SIFRP)",
+                "name": "Armor penalizes Combat Defense",
                 "hint": "Armor Penalty is included to Combat Defense calculation, as per SIFRP core rules."
             },
             "CurrentVersion" : {

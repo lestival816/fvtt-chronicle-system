@@ -182,11 +182,11 @@
                     },
                     "frustration": {
                         "label": "Frustration",
-                        "tooltip": "-1D en Duperie et Persuasion"
+                        "tooltip": "Chaque point de Frustration impose -1D au test de Duperie et Persuasion"
                     },
                     "fatigue": {
                         "label": "Fatigue",
-                        "tooltip": "-1 à tous les tests"
+                        "tooltip": "Chaque point de Fatigue impose -1 à tous les tests"
                     },
                     "qualities": {
                         "header": "ATTRIBUTS",
@@ -337,7 +337,7 @@
                 "hint": "Si activé, des messages détaillés seront affichés dans la console (accessible en pressant F12). Gardez désactivé durant une partie."
             },
             "ArmorPenaltySIFRP": {
-                "name": "Le malus d'armure est appliqué à la Défense de combat (JDRTDF)",
+                "name": "Le malus d'armure est appliqué à la Défense de combat",
                 "hint": "Le malus d'armure est appliqué dans le calcul de la Défense de combat, selon les règles du JDRTDF."
             },            
             "CurrentVersion" : {
