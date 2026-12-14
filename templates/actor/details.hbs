@@ -14,6 +14,29 @@
           class='info-input'
       />
   </div>
+{{#if useAncestry}}
+  <div class='flex-group-left'>      
+      <label class='resource-label fixed-label'>{{localize 'CS_SYSTEM.Actor.Character.Fields.details.ancestry'}}</label>
+      <input
+          type='text'
+          name='system.details.ancestry'
+          value='{{system.details.ancestry}}'
+          data-dtype='String'
+          class='info-input'  
+      />
+  </div>
+{{/if}}
+  <div class='flex-group-left'>
+      <label class='resource-label fixed-label'>{{localize 'CS_SYSTEM.Actor.Character.Fields.details.gender'}}</label>
+      <input
+          type='text'
+          name='system.details.gender'
+          value='{{system.details.gender}}'
+          data-dtype='String'
+          class='info-input'            
+      />
+  </div>
+{{#if useAncestry}}</section><section class='grid grid-4col'>{{/if}}
   <div class='flex-group-left'>
       <label class='resource-label fixed-label'>{{localize 'CS_SYSTEM.Actor.Character.Fields.details.eyeColor'}}</label>
       <input
@@ -30,16 +53,6 @@
           type='text'
           name='system.details.hairColor'
           value='{{system.details.hairColor}}'
-          data-dtype='String'
-          class='info-input'            
-      />
-  </div>
-    <div class='flex-group-left'>
-      <label class='resource-label fixed-label'>{{localize 'CS_SYSTEM.Actor.Character.Fields.details.gender'}}</label>
-      <input
-          type='text'
-          name='system.details.gender'
-          value='{{system.details.gender}}'
           data-dtype='String'
           class='info-input'            
       />
@@ -64,6 +77,9 @@
           class='info-input'  
       />
   </div>
+
+{{#if useAncestry}}</section><section class='grid grid-3col'>{{/if}}
+
   <div class='flex-group-left'>
       <label class='resource-label fixed-label'>{{localize 'CS_SYSTEM.Actor.Character.Fields.details.house'}}</label>
       <input

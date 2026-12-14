@@ -238,6 +238,7 @@
                         "header": "Character Details",
                         "age": "Age",
                         "gender": "Gender",
+                        "ancestry": "Ancestry",
                         "eyeColor": "Eye Color",
                         "hairColor":"Hair Color",
                         "height": "Height",
@@ -340,6 +341,10 @@
                 "name": "Armor penalizes Combat Defense",
                 "hint": "Armor Penalty is included to Combat Defense calculation, as per SIFRP core rules."
             },
+            "Ancestry": {
+                "name": "Non Human Ancestry",
+                "hint": "A character may have a non-human nature (elf, dwarf, etc.)"
+            },            
             "CurrentVersion" : {
                 "name": "Current Version"
             }

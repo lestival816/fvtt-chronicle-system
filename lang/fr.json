@@ -238,6 +238,7 @@
                         "header": "Détails du Personnage",
                         "age": "Âge",
                         "gender": "Sexe",
+                        "ancestry": "Ancêtres",
                         "eyeColor": "Couleur yeux",
                         "hairColor":"Couleur cheveux",
                         "height": "Taille",
@@ -337,9 +338,13 @@
                 "hint": "Si activé, des messages détaillés seront affichés dans la console (accessible en pressant F12). Gardez désactivé durant une partie."
             },
             "ArmorPenaltySIFRP": {
-                "name": "Le malus d'armure est appliqué à la Défense de combat",
+                "name": "Malus d'armure appliqué",
                 "hint": "Le malus d'armure est appliqué dans le calcul de la Défense de combat, selon les règles du JDRTDF."
-            },            
+            }, 
+            "Ancestry": {
+                "name": "Ancêtres non humains",
+                "hint": "Un personnage peut avoir une nature différente des humains (elfe, nains, etc.)"
+            },               
             "CurrentVersion" : {
                 "name": "Version Actuelle"
             }

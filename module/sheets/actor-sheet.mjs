@@ -97,9 +97,15 @@ export class CsActorSheet extends api.HandlebarsApplicationMixin(
   async _prepareContext(options) {
 
     //Check if Armor Penalty is enabled in game settings
-    const settingKey = `${CS_CONSTANTS.Settings.SYSTEM_NAME}.${CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP}`;
+    let settingKey = `${CS_CONSTANTS.Settings.SYSTEM_NAME}.${CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP}`;
     const useSifrpArmorPenalty = game.settings.settings.has(settingKey)
       ? game.settings.get(CS_CONSTANTS.Settings.SYSTEM_NAME, CS_CONSTANTS.Settings.ARMOR_PENALTY_SIFRP)
+      : false;
+
+    //Check if Ancestry is enabled in game settings
+    settingKey = `${CS_CONSTANTS.Settings.SYSTEM_NAME}.${CS_CONSTANTS.Settings.NON_HUMAN_ANCESTRY}`;
+     const useAncestry = game.settings.settings.has(settingKey)
+      ? game.settings.get(CS_CONSTANTS.Settings.SYSTEM_NAME, CS_CONSTANTS.Settings.NON_HUMAN_ANCESTRY)
       : false;
 
     // Output initialization
@@ -121,6 +127,8 @@ export class CsActorSheet extends api.HandlebarsApplicationMixin(
       systemFields: this.document.system.schema.fields,
       //Armor Penalty is use in SIFRP core rules
       useSifrpArmorPenalty,
+      //Display Ancestry
+      useAncestry,
     };
 
     // Offloading context prep to a helper function

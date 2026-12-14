@@ -7,7 +7,8 @@ CS_CONSTANTS.Settings = {
     FOUNDRY_VERSION: "14",
     FOUNDRY_IS_V14_OR_HIGHER: "yes",
     DEBUG_LOGS: "debugLogs",
-    ARMOR_PENALTY_SIFRP: "armorPenalty"
+    ARMOR_PENALTY_SIFRP: "armorPenalty",
+    NON_HUMAN_ANCESTRY: "ancestry"
 }
 
 CS_CONSTANTS.Default_Icons = {

@@ -42,6 +42,30 @@ const registerSystemSettings = () => {
             }   
         }
     });
+        game.settings.register(CS_CONSTANTS.Settings.SYSTEM_NAME, CS_CONSTANTS.Settings.NON_HUMAN_ANCESTRY, {
+        name: "GAME.SETTINGS.Ancestry.name",
+        hint: "GAME.SETTINGS.Ancestry.hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: false,
+        onChange: (value) => {
+            LOGGER.info(`${CS_CONSTANTS.Settings.NON_HUMAN_ANCESTRY} changed to ${value}`);
+            
+            //Refresh actor sheets
+            const actorsToRefresh = new Set(game.actors);
+            for (const token of canvas.tokens?.placeables ?? []) {
+                if (token.actor) actorsToRefresh.add(token.actor);
+            }
+
+            for (const actor of actorsToRefresh) {
+                actor.reset();
+                if (actor.sheet?.rendered) {
+                    actor.sheet.render();
+                }
+            }   
+        }
+    });
     game.settings.register(CS_CONSTANTS.Settings.SYSTEM_NAME, CS_CONSTANTS.Settings.CURRENT_VERSION, {
         name: "GAME.SETTINGS.CurrentVersion.name",
         scope: "world",

@@ -44,6 +44,7 @@ export default class CsActorBase extends foundry.abstract.TypeDataModel {
       schema.details = new fields.SchemaField({
         age: new fields.StringField(optionalString),
         gender: new fields.StringField(optionalString),
+        ancestry: new fields.StringField(optionalString),
         eyeColor: new fields.StringField(optionalString),
         hairColor: new fields.StringField(optionalString),
         height: new fields.StringField(optionalString),
